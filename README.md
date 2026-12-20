@@ -1,6 +1,6 @@
 # acad-mcp
 
-Let Claude Code or Codex read, draw, and edit in AutoCAD. Version **0.16.1**.
+Let Claude Code or Codex read, draw, and edit in AutoCAD. Version **0.19.0**.
 
 **Claude Code is the tested client. Codex support is new and untested in AutoCAD.**
 
@@ -35,17 +35,17 @@ $installExitCode = $LASTEXITCODE
 
 4. Relay the installer's last lines: which client registrations succeeded, failed, or were skipped, and any next steps. If the exit code is nonzero, explain its message and resolve that problem before claiming installation succeeded.
 5. Delete the download folder on success or failure. First verify its resolved path is the unique `acad-mcp-install-...` folder you created directly under `%TEMP%`, then remove that folder with `Remove-Item -LiteralPath $downloadFolder -Recurse -Force`. Preserve any unrelated files.
-6. After success, tell the person: **Start AutoCAD 2024 (click Load Once), then start a new Claude Code / Codex session.** The current AI session does not gain the tools automatically.
+6. After success, tell the person: **Start AutoCAD 2024 or 2026 (click Load Once), then start a new Claude Code / Codex session.** The current AI session does not gain the tools automatically.
 
 ## What you need
 
-- Windows 64-bit and **AutoCAD 2024**. This is the AutoCAD version tested so far.
+- Windows 64-bit and **AutoCAD 2024 or 2026**. One install covers both versions. Each asks about loading the helper separately.
 - **Claude Code or Codex**, installed and signed in. Claude Code is the tested client; Codex support is new.
 - An internet connection for installation. The installer sets up uv and Python for your Windows user; you do not need developer tools or administrator access.
 
 ## Install
 
-1. Download `acad-mcp-v0.16.1.zip` from the [Releases page](https://github.com/bai-ting-chen/acad-mcp-release/releases).
+1. Download `acad-mcp-v0.19.0.zip` from the [Releases page](https://github.com/bai-ting-chen/acad-mcp-release/releases).
 2. Extract the whole zip into a folder. Do not run the script from inside the zip.
 3. Close AutoCAD. Your AI assistant can stay open.
 4. Right-click `install.ps1` in the extracted folder and choose **Run with PowerShell**. Keep the other extracted files beside it.
@@ -58,7 +58,7 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 
 If installation stops, read its last message, fix the problem, and run it again. An office network may block the downloads; ask your IT team if needed.
 
-Start AutoCAD 2024 and open a drawing. When **Security - Unsigned Executable File** appears, click **Load Once**. This prompt can appear each time AutoCAD starts.
+Start AutoCAD 2024 or 2026 and open a drawing. When **Security - Unsigned Executable File** appears, click **Load Once**. This prompt can appear each time AutoCAD starts.
 
 Read the installer's registration report. It uses the Claude Code CLI when available, otherwise Claude's user settings file, and registers with Codex when its CLI is on PATH. Other settings and servers are kept. If one client fails, the other successful registration stays in place.
 
@@ -89,11 +89,12 @@ Use a practice drawing for your first tries. You can undo drawing edits in AutoC
 | `view_capture` | Shows Claude a picture of the whole drawing, an area, or the current view. |
 | `force_flatten` | Projects supported geometry throughout the drawing onto Z=0, including inside blocks. |
 | `scale1d` | Scales drawing objects along one direction. |
+| `hatch_marked_areas` | Hatches each area you mark with a small object (a point, a short line, a circle). Gaps under 10 mm in the outline are closed without changing your lines. |
 | `run_lisp` | Draws and edits using AutoLISP; a successful script is one Undo step. |
 
 ## Feedback
 
-Send feedback **directly to Bai-Ting Chen**, by email or Teams. Quote **version 0.16.1** (or ask Claude to `ping` and copy the version), what you asked for, and what happened. Include a screenshot if useful. Avoid sending project details you are not allowed to share. Feedback is not collected through public GitHub Issues.
+Send feedback **directly to Bai-Ting Chen**, by email or Teams. Quote **version 0.19.0** (or ask Claude to `ping` and copy the version), what you asked for, and what happened. Include a screenshot if useful. Avoid sending project details you are not allowed to share. Feedback is not collected through public GitHub Issues.
 
 ## Update
 
