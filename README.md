@@ -1,10 +1,36 @@
 # acad-mcp
 
-Let Claude Code or Codex read, draw, and edit in AutoCAD. Version **0.19.0**.
+Let Claude Code or Codex read, draw, and edit in AutoCAD. Version **0.20.0**.
 
 **Claude Code is the tested client. Codex support is new and untested in AutoCAD.**
 
-## Install with your AI assistant
+## Install with the setup wizard
+
+1. Download **acad-mcp-setup-v0.20.0.exe** from the [Releases page](https://github.com/bai-ting-chen/acad-mcp-release/releases).
+2. Close AutoCAD and double-click the setup file.
+3. Windows shows an **Unknown Publisher** warning: click **Run**. If the blue **Windows protected your PC** panel appears, click **More info**, then **Run anyway**. Only proceed with the file you downloaded from this release page.
+4. Follow Information, Check your PC, Ready, Installing and Finish. Fix crosses, then click **Check again**. Setup installs missing uv and Python. It can close installed acad-mcp servers after asking; **restart your AI apps afterwards**.
+5. Read the finish message. A warning names any assistant that did not connect. A failed install needs fixing before use.
+
+Run setup as your normal Windows user. **Run as administrator** or an elevated command prompt is refused,
+because acad-mcp installs for one user.
+Updating works the same way, including over an older zip installation.
+Logs are in `%LOCALAPPDATA%\acad-mcp\logs\`. To remove acad-mcp, open Windows **Installed apps**.
+If a connection cannot be removed, uninstall keeps the server and its Installed apps entry; fix the named problem and retry.
+uv and its Python stay installed.
+
+For unattended deployment, run this command as your normal Windows user in a non-elevated PowerShell window.
+An elevated command prompt is refused for unattended setup too:
+
+```powershell
+.\acad-mcp-setup-v0.20.0.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-
+```
+
+If a server is running, this stops with a nonzero exit code and a message in the log. Add **/CLOSEACADMCP**
+only when you allow setup to close the installed acad-mcp servers. Restart AI apps afterwards.
+The same switch works with the Windows uninstaller. AutoCAD must always be closed.
+
+## Zip fallback: install with your AI assistant
 
 Tell Claude Code or Codex: "Install acad-mcp from https://github.com/bai-ting-chen/acad-mcp-release".
 
@@ -43,9 +69,9 @@ $installExitCode = $LASTEXITCODE
 - **Claude Code or Codex**, installed and signed in. Claude Code is the tested client; Codex support is new.
 - An internet connection for installation. The installer sets up uv and Python for your Windows user; you do not need developer tools or administrator access.
 
-## Install
+## Zip fallback: install by hand
 
-1. Download `acad-mcp-v0.19.0.zip` from the [Releases page](https://github.com/bai-ting-chen/acad-mcp-release/releases).
+1. Download `acad-mcp-v0.20.0.zip` from the [Releases page](https://github.com/bai-ting-chen/acad-mcp-release/releases).
 2. Extract the whole zip into a folder. Do not run the script from inside the zip.
 3. Close AutoCAD. Your AI assistant can stay open.
 4. Right-click `install.ps1` in the extracted folder and choose **Run with PowerShell**. Keep the other extracted files beside it.
@@ -57,6 +83,9 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
 If installation stops, read its last message, fix the problem, and run it again. An office network may block the downloads; ask your IT team if needed.
+If an acad-mcp server is running, close your AI apps or explicitly allow closing only installed acad-mcp
+servers with `powershell -ExecutionPolicy Bypass -File .\install.ps1 -CloseServers`.
+Restart your AI apps afterwards. The same `-CloseServers` option can accompany `-Uninstall`.
 
 Start AutoCAD 2024 or 2026 and open a drawing. When **Security - Unsigned Executable File** appears, click **Load Once**. This prompt can appear each time AutoCAD starts.
 
@@ -94,15 +123,18 @@ Use a practice drawing for your first tries. You can undo drawing edits in AutoC
 
 ## Feedback
 
-Send feedback **directly to Bai-Ting Chen**, by email or Teams. Quote **version 0.19.0** (or ask Claude to `ping` and copy the version), what you asked for, and what happened. Include a screenshot if useful. Avoid sending project details you are not allowed to share. Feedback is not collected through public GitHub Issues.
+Send feedback **directly to Bai-Ting Chen**, by email or Teams. Quote **version 0.20.0** (or ask Claude to `ping` and copy the version), what you asked for, and what happened. Include a screenshot if useful. Avoid sending project details you are not allowed to share. Feedback is not collected through public GitHub Issues.
 
 ## Update
 
-Ask your assistant to install the latest release again, or download and extract the newer release zip manually. Close AutoCAD, then run the new folder's `install.ps1`. It replaces the previous version. Start AutoCAD, choose **Load Once**, and start a new Claude Code or Codex session.
+Download and open the newer setup file with AutoCAD closed. It replaces the previous version,
+including a zip installation. The zip fallback still works: extract the newer zip and run its `install.ps1`.
+Start AutoCAD, choose **Load Once**, and start a new Claude Code or Codex session.
 
 ## Uninstall
 
-Close AutoCAD. Open PowerShell in the extracted release folder and run:
+Close AutoCAD and use Windows **Installed apps** to uninstall acad-mcp. For a zip installation,
+open PowerShell in the extracted release folder and run:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install.ps1 -Uninstall
